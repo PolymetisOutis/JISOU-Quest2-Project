@@ -3,7 +3,7 @@ import './App.css';
 import { DoneList } from './components/DoneList';
 import { Input } from './components/Input';
 import { Output } from './components/Output';
-import { getAllRecords } from './utils/supabaseFunction';
+import { addRecord, deleteRecord, getAllRecords } from './utils/supabaseFunction';
 
 function App() {
   const [pLearningContents, setPLearningContents] = useState('');
@@ -15,7 +15,10 @@ function App() {
   const [timeTotal, setTimeTotal] = useState(0);
   const [doneList, setDoneList] = useState([]);
   const [loading, setLoading] = useState(false);
-  const registerActivity = () => {
+  const registerActivity = async () => {
+    await addRecord(pLearningContents, pLearningTime);
+    const doneList = await getAllRecords();
+    setDoneList(doneList);
     setRecords([...records, {title: pLearningContents, time: pLearningTime}]);
     setTimeTotal((timeTotal) => {return timeTotal + parseInt(pLearningTime)});
     console.log(timeTotal);
@@ -26,6 +29,11 @@ function App() {
     } else {
       setError("");
     }
+  }
+  const deleteActivity = async (id) => {
+    await deleteRecord(id);
+    const doneList = await getAllRecords();
+    setDoneList(doneList);
   }
   useEffect(() => {
     const getDoneList = async () => {
@@ -51,7 +59,7 @@ function App() {
         <button onClick={registerActivity}>登録</button>
         <h1>学習記録一覧</h1><h2>合計時間{timeTotal}時間</h2><h2>合計時間{timeRecords.reduce((acc, n) => acc + n, 0)}時間</h2>
         {error ||
-        <DoneList records={records} doneList={doneList}/>}
+        <DoneList records={records} doneList={doneList} deleteActivity={deleteActivity}/>}
         </>
       }
     </div>
