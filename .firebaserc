@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "jisou-quest"
-  }
+  },
+  "targets": {
+    "jisou-quest": {
+      "hosting": {
+        "app": [
+          "jisou-quest-2"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
